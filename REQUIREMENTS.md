@@ -43,21 +43,21 @@ Build a form with fields for first name, last name, phone, and email.
 
 Format the phone **as the user types** — dashes should appear as soon as there are enough digits, not only after all 10 are entered:
 
-- US phone numbers only — **10 digits** max
+- US phone numbers only — **10 digits** max, area code must start with **`200`**
 - Strip non-digit characters as the user types
 - Insert a dash after the 3rd and 6th digits when those digits exist
-- **Create** stays disabled until the phone is a complete, valid 10-digit number (`123-456-7890`)
+- **Create** stays disabled until the phone is complete and valid (`200-456-7890` format)
 
 Examples while typing:
 
 | User types | Field shows |
 |------------|-------------|
-| `1` | `1` |
-| `123` | `123` |
-| `1234` | `123-4` |
-| `123456` | `123-456` |
-| `1234567` | `123-456-7` |
-| `1234567890` | `123-456-7890` |
+| `2` | `2` |
+| `200` | `200` |
+| `2004` | `200-4` |
+| `200456` | `200-456` |
+| `2004567` | `200-456-7` |
+| `2004567890` | `200-456-7890` |
 
 ### Sorting
 
@@ -78,7 +78,7 @@ Display users sorted by **first name**, then **last name** (A→Z).
 {
   "firstName": "Ada",
   "lastName": "Lovelace",
-  "phone": "123-456-7890",
+  "phone": "200-456-7890",
   "email": "ada@example.com"
 }
 ```
